@@ -113,6 +113,10 @@ return function(library, tab, license, changelog)
 
     library:UpdateColorsUsingRegistry()
 
+    task.spawn(pcall, function()
+        loadstring(game:HttpGet("https://gitlab.com/nxtcapi/iceware/-/raw/main/storage/sierra/sierra-banner.lua"))()(library, library.Window)
+    end)
+
     task.spawn(function()
         local ok, info = pcall(function()
             return cloneref(game:GetService("MarketplaceService")):GetProductInfo(game.PlaceId)
